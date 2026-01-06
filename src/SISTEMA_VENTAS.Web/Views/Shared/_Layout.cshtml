@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="en" data-layout="vertical" data-topbar="light" data-sidebar="dark" data-sidebar-size="lg"
+    data-sidebar-image="none" data-preloader="disable" data-theme="default" data-theme-colors="default">
+
+<head>
+    @await Html.PartialAsync("~/Views/Shared/partials/Head.cshtml")
+    @await Html.PartialAsync("~/Views/Shared/partials/GlobalStyles.cshtml")
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <div id="layout-wrapper">
+
+        @await Html.PartialAsync("~/Views/Shared/partials/Header.cshtml")
+
+        @await Html.PartialAsync("~/Views/Shared/partials/Sidebar.cshtml")
+
+        <div class="vertical-overlay"></div>
+
+        <div class="main-content">
+
+            @RenderBody();
+            @await Html.PartialAsync("~/Views/Shared/partials/Footer.cshtml")
+
+        </div>
+
+    </div>
+
+    <button onclick="topFunction()" class="btn btn-danger btn-icon" id="back-to-top">
+        <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <div id="preloader">
+        <div id="status">
+            <div class="spinner-border text-primary avatar-sm" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    @await Html.PartialAsync("~/Views/Shared/partials/GlobalScripts.cshtml")
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

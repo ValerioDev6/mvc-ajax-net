@@ -1,0 +1,185 @@
+@{
+  Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contraseña Restablecida</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .header .icon {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .content {
+      padding: 40px 30px;
+    }
+
+    .welcome-text {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .credentials-box {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 25px 0;
+      border-left: 4px solid #667eea;
+    }
+
+    .credential-item {
+      margin-bottom: 20px;
+    }
+
+    .credential-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .credential-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .credential-value {
+      font-size: 18px;
+      color: #333;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+      background: white;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .warning-box {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 25px 0;
+    }
+
+    .warning-box p {
+      margin: 0;
+      color: #856404;
+      font-size: 14px;
+    }
+
+    .button-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .btn-login {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer {
+      background: #f8f9fa;
+      padding: 20px;
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="icon">🔐</div>
+      <h1>Contraseña Restablecida</h1>
+    </div>
+
+    <div class="content">
+      <p class="welcome-text">
+        Hola, hemos recibido tu solicitud para restablecer la contraseña de tu cuenta.
+        A continuación encontrarás tus nuevas credenciales de acceso:
+      </p>
+
+      <div class="credentials-box">
+        <div class="credential-item">
+          <div class="credential-label">📧 Tu Correo Electrónico</div>
+          <div class="credential-value">@ViewData["Correo"]</div>
+        </div>
+        <div class="credential-item">
+          <div class="credential-label">🔑 Nueva Contraseña</div>
+          <div class="credential-value">@ViewData["Clave"]</div>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <p>
+          <strong>⚠️ Importante:</strong>
+          Por tu seguridad, te recomendamos cambiar esta contraseña tan pronto inicies sesión.
+        </p>
+      </div>
+
+      <div class="button-container">
+        <a href="@ViewData["Url"]" class="btn-login">Iniciar Sesión Ahora</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        Si no solicitaste restablecer tu contraseña, puedes ignorar este correo de forma segura.<br>
+        Este es un correo automático, por favor no respondas a este mensaje.
+      </p>
+      <p style="margin-top: 10px;">
+        &copy; @DateTime.Now.Year Sistema de Ventas. Todos los derechos reservados.
+      </p>
+    </div>
+  </div>
+</body>
+
+</html>

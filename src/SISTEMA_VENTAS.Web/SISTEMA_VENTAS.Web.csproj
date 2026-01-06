@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\SISTEMA_VENTAS.BLL\SISTEMA_VENTAS.BLL.csproj" />
+    <ProjectReference Include="..\SISTEMA_VENTAS.DOMAIN\SISTEMA_VENTAS.DOMAIN.csproj" />
+    <ProjectReference Include="..\SISTEMA_VENTAS.DAL\SISTEMA_VENTAS.DAL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Mapster" Version="9.0.0-pre01" />
+    <PackageReference Include="Mapster.DependencyInjection" Version="9.0.0-pre01" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

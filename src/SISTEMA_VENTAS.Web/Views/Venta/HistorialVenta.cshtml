@@ -1,0 +1,210 @@
+@{
+  ViewData["Title"] = "Historial de Ventas";
+}
+
+<div class="page-content">
+  <div class="container-fluid">
+    <!-- Page Title -->
+    <div class="row">
+      <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-galaxy-transparent">
+          <h4 class="mb-sm-0">Historial de Ventas</h4>
+          <div class="page-title-right">
+            <ol class="breadcrumb m-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Ventas</a></li>
+              <li class="breadcrumb-item active">Historial</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+              <i class="ri-filter-3-line me-2"></i>Filtros de Búsqueda
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="mb-3">
+                  <label for="txtFechaInicio" class="form-label">Fecha Inicio</label>
+                  <input type="date" class="form-control" id="txtFechaInicio">
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="mb-3">
+                  <label for="txtFechaFin" class="form-label">Fecha Fin</label>
+                  <input type="date" class="form-control" id="txtFechaFin">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="txtNumeroVenta" class="form-label">Número de Venta</label>
+                  <input type="text" class="form-control" id="txtNumeroVenta" placeholder="Ej: 00001">
+                </div>
+              </div>
+              <div class="col-md-2">
+                <div class="mb-3">
+                  <label class="form-label d-block">&nbsp;</label>
+                  <button class="btn btn-success w-100" id="btnBuscar">
+                    <i class="ri-search-line me-1"></i> Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Resultados -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header align-items-center d-flex">
+            <h4 class="card-title mb-0 flex-grow-1">
+              <i class="ri-file-list-3-line me-2"></i>Resultados
+            </h4>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table id="tablaHistorial" class="table table-bordered dt-responsive nowrap table-striped align-middle"
+                style="width:100%">
+                <thead>
+                  <tr>
+                    <th>Número Venta</th>
+                    <th>Tipo Documento</th>
+                    <th>Cliente</th>
+                    <th>Documento Cliente</th>
+                    <th>Usuario</th>
+                    <th>Sub Total</th>
+                    <th>IGV</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Detalle de Venta -->
+<div class="modal fade" id="modalDetalleVenta" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title">
+          <i class="ri-file-list-line me-2"></i>Detalle de Venta
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <!-- Información General -->
+        <div class="row mb-4">
+          <div class="col-md-6">
+            <div class="card bg-light">
+              <div class="card-body">
+                <h6 class="card-title text-primary mb-3">Información de Venta</h6>
+                <div class="row">
+                  <div class="col-6">
+                    <p class="mb-2"><strong>Número:</strong></p>
+                    <p id="detalleNumero" class="text-muted">-</p>
+                  </div>
+                  <div class="col-6">
+                    <p class="mb-2"><strong>Tipo Documento:</strong></p>
+                    <p id="detalleTipoDoc" class="text-muted">-</p>
+                  </div>
+                  <div class="col-6">
+                    <p class="mb-2"><strong>Fecha:</strong></p>
+                    <p id="detalleFecha" class="text-muted">-</p>
+                  </div>
+                  <div class="col-6">
+                    <p class="mb-2"><strong>Usuario:</strong></p>
+                    <p id="detalleUsuario" class="text-muted">-</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card bg-light">
+              <div class="card-body">
+                <h6 class="card-title text-primary mb-3">Información del Cliente</h6>
+                <div class="row">
+                  <div class="col-12">
+                    <p class="mb-2"><strong>Nombre:</strong></p>
+                    <p id="detalleCliente" class="text-muted">-</p>
+                  </div>
+                  <div class="col-12">
+                    <p class="mb-2"><strong>Documento:</strong></p>
+                    <p id="detalleDocCliente" class="text-muted">-</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detalle de Productos -->
+        <h6 class="text-primary mb-3">Productos</h6>
+        <div class="table-responsive">
+          <table class="table table-bordered table-sm">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Producto</th>
+                <th>Marca</th>
+                <th>Categoría</th>
+                <th class="text-center">Cantidad</th>
+                <th class="text-end">Precio</th>
+                <th class="text-end">Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyDetalleProductos"></tbody>
+          </table>
+        </div>
+
+        <!-- Totales -->
+        <div class="row justify-content-end">
+          <div class="col-md-4">
+            <table class="table table-borderless">
+              <tr>
+                <td class="text-end"><strong>Sub Total:</strong></td>
+                <td class="text-end" id="detalleSubTotal">S/ 0.00</td>
+              </tr>
+              <tr>
+                <td class="text-end"><strong>IGV:</strong></td>
+                <td class="text-end" id="detalleIGV">S/ 0.00</td>
+              </tr>
+              <tr class="table-success">
+                <td class="text-end"><strong>TOTAL:</strong></td>
+                <td class="text-end fw-bold" id="detalleTotal">S/ 0.00</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" onclick="imprimirVenta()">
+          <i class="ri-printer-line me-1"></i> Imprimir
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/js/HistorialVenta.js"></script>
+}

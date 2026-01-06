@@ -1,0 +1,46 @@
+@using SISTEMA_VENTAS.Web.Models.ViewModels
+@model List<VMMenu>
+
+
+<ul class="navbar-nav" id="navbar-nav">
+  <li class="menu-title"><span data-key="t-menu">Menú</span></li>
+
+  @foreach (var menu in Model)
+  {
+    @if (menu.SubMenus!.Count() == 0)
+    {
+      <!-- Menú sin submenús -->
+      <li class="nav-item">
+        <a class="nav-link menu-link" asp-controller="@menu.Controlador" asp-action="@menu.PaginaAccion">
+          <i class="@menu.Icono"></i>
+          <span>@menu.Descripcion</span>
+        </a>
+      </li>
+    }
+    else
+    {
+      <!-- Menú con submenús -->
+      <li class="nav-item">
+        <a class="nav-link menu-link" href="#sidebar@(menu.IdMenu)" data-bs-toggle="collapse" role="button"
+          aria-expanded="false" aria-controls="sidebar@(menu.IdMenu)">
+          <i class="@menu.Icono"></i>
+          <span>@menu.Descripcion</span>
+        </a>
+        <div class="collapse menu-dropdown" id="sidebar@(menu.IdMenu)">
+          <ul class="nav nav-sm flex-column">
+            @foreach (var submenu in menu.SubMenus!)
+            {
+              <li class="nav-item">
+                <a asp-controller="@submenu.Controlador" asp-action="@submenu.PaginaAccion" class="nav-link">
+                  <i class="@submenu.Icono"></i>
+                  @submenu.Descripcion
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  }
+
+</ul>

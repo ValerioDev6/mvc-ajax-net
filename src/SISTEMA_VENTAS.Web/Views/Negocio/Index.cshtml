@@ -1,0 +1,102 @@
+@{
+  ViewData["Title"] = "Gestión Negocio";
+}
+
+<div class="page-content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-galaxy-transparent">
+          <h4 class="mb-sm-0">Gestión del Negocio</h4>
+          <div class="page-title-right">
+            <ol class="breadcrumb m-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Configuración</a></li>
+              <li class="breadcrumb-item active">Negocio</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title mb-0">Información del Negocio</h5>
+          </div>
+          <div class="card-body">
+            <form id="formNegocio">
+              <div class="row">
+                <!-- Logo -->
+                <div class="col-md-12 mb-4 text-center">
+                  <label class="form-label">Logo del Negocio</label>
+                  <div class="mb-3">
+                    <img id="previewLogo" src="/images/default-logo.png" alt="Logo" class="img-thumbnail"
+                      style="max-width: 200px; max-height: 200px;">
+                  </div>
+                  <input type="file" id="inputLogo" class="form-control" accept="image/*">
+                  <small class="text-muted">Solo imágenes (JPG, PNG, GIF) - Máximo 2MB</small>
+                </div>
+
+                <!-- Número de Documento -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Número de Documento <span class="text-danger">*</span></label>
+                  <input type="text" name="NumeroDocumento" class="form-control" placeholder="Ej: 20123456789" required>
+                </div>
+
+                <!-- Nombre -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nombre del Negocio <span class="text-danger">*</span></label>
+                  <input type="text" name="Nombre" class="form-control" placeholder="Ej: Mi Empresa SAC" required>
+                </div>
+
+                <!-- Correo -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Correo Electrónico <span class="text-danger">*</span></label>
+                  <input type="email" name="Correo" class="form-control" placeholder="Ej: contacto@empresa.com"
+                    required>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Teléfono</label>
+                  <input type="text" name="Telefono" class="form-control" placeholder="Ej: 987654321" maxlength="15">
+                </div>
+
+                <!-- Dirección -->
+                <div class="col-md-12 mb-3">
+                  <label class="form-label">Dirección</label>
+                  <input type="text" name="Direccion" class="form-control" placeholder="Ej: Av. Principal 123, Lima">
+                </div>
+
+                <!-- Porcentaje Impuesto -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Porcentaje de Impuesto (%) <span class="text-danger">*</span></label>
+                  <input type="number" name="PorcentajeImpuesto" class="form-control" placeholder="Ej: 18" step="0.01"
+                    min="0" max="100" required>
+                </div>
+
+                <!-- Símbolo Moneda -->
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Símbolo de Moneda <span class="text-danger">*</span></label>
+                  <input type="text" name="SimboloMoneda" class="form-control" placeholder="Ej: S/" maxlength="5"
+                    required>
+                </div>
+              </div>
+
+              <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary" id="btnGuardar">
+                  <i class="ri-save-line me-1"></i> Guardar Cambios
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/js/Negocio.js"></script>
+}

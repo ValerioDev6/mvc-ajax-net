@@ -1,0 +1,148 @@
+@{
+  ViewData["Title"] = "Nueva Venta";
+}
+
+<div class="page-content">
+  <div class="container-fluid">
+    <!-- Page Title -->
+    <div class="row">
+      <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-galaxy-transparent">
+          <h4 class="mb-sm-0">Registrar Nueva Venta</h4>
+          <div class="page-title-right">
+            <ol class="breadcrumb m-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Ventas</a></li>
+              <li class="breadcrumb-item active">Nueva Venta</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Información de Venta -->
+      <div class="col-xl-4">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">Información de Venta</h5>
+          </div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label for="cboTipoDocumentoVenta" class="form-label">Tipo Documento <span
+                  class="text-danger">*</span></label>
+              <select class="form-select" id="cboTipoDocumentoVenta">
+                <option value="">Seleccione...</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="txtNumeroDocumento" class="form-label">Número Documento</label>
+              <input type="text" class="form-control" id="txtNumeroDocumento" placeholder="Ej: 12345678">
+            </div>
+
+            <div class="mb-3">
+              <label for="txtNombreCliente" class="form-label">Nombre Cliente <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="txtNombreCliente" placeholder="Nombre del cliente">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Sub Total</label>
+              <input type="text" class="form-control" id="txtSubTotal" value="0.00" disabled>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">IGV (%)</label>
+              <input type="text" class="form-control" id="txtIGV" value="0.00" disabled>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Total</label>
+              <input type="text" class="form-control fw-bold" id="txtTotal" value="0.00" disabled>
+            </div>
+
+            <button class="btn btn-success w-100" id="btnRegistrarVenta">
+              <i class="ri-save-line me-1"></i> Registrar Venta
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Búsqueda y Carrito -->
+      <div class="col-xl-8">
+        <!-- Búsqueda de Productos -->
+        <div class="card">
+          <div class="card-header bg-info text-white">
+            <h5 class="card-title mb-0">Buscar Producto</h5>
+          </div>
+          <div class="card-body">
+            <div class="input-group">
+              <input type="text" class="form-control" id="txtBuscarProducto"
+                placeholder="Buscar por código de barra, marca o descripción...">
+              <button class="btn btn-primary" id="btnBuscarProducto">
+                <i class="ri-search-line"></i> Buscar
+              </button>
+            </div>
+
+            <!-- Resultados de búsqueda -->
+            <div id="resultadosBusqueda" class="mt-3" style="display: none;">
+              <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+                <table class="table table-sm table-hover">
+                  <thead class="table-light sticky-top">
+                    <tr>
+                      <th>Imagen</th>
+                      <th>Código</th>
+                      <th>Marca</th>
+                      <th>Descripción</th>
+                      <th>Stock</th>
+                      <th>Precio</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyResultados"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrito de Compras -->
+        <div class="card">
+          <div class="card-header bg-success text-white">
+            <h5 class="card-title mb-0">
+              <i class="ri-shopping-cart-line me-2"></i>Carrito de Compras
+              <span class="badge bg-white text-success ms-2" id="badgeCantidad">0</span>
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 15%;">Código</th>
+                    <th style="width: 30%;">Producto</th>
+                    <th style="width: 15%;">Precio</th>
+                    <th style="width: 15%;">Cantidad</th>
+                    <th style="width: 15%;">Total</th>
+                    <th style="width: 10%;">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCarrito">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted">
+                      <i class="ri-shopping-cart-2-line" style="font-size: 48px;"></i>
+                      <p class="mt-2">Carrito vacío. Busca y agrega productos.</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/js/Venta.js"></script>
+}

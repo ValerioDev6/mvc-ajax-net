@@ -1,0 +1,193 @@
+@{
+  ViewData["Title"] = "Reporte de Ventas";
+}
+
+<div class="page-content">
+  <div class="container-fluid">
+    <!-- Page Title -->
+    <div class="row">
+      <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between bg-galaxy-transparent">
+          <h4 class="mb-sm-0">Reporte de Ventas</h4>
+          <div class="page-title-right">
+            <ol class="breadcrumb m-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Ventas</a></li>
+              <li class="breadcrumb-item active">Reporte</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+              <i class="ri-calendar-line me-2"></i>Seleccionar Período
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-end">
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="txtFechaInicio" class="form-label">Fecha Inicio <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" id="txtFechaInicio">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <label for="txtFechaFin" class="form-label">Fecha Fin <span class="text-danger">*</span></label>
+                  <input type="date" class="form-control" id="txtFechaFin">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="mb-3">
+                  <button class="btn btn-success w-100" id="btnGenerarReporte">
+                    <i class="ri-file-chart-line me-1"></i> Generar Reporte
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div class="row" id="seccionResumen" style="display: none;">
+      <div class="col-xl-3 col-md-6">
+        <div class="card card-animate">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1 overflow-hidden">
+                <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Ventas</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-4">
+              <div>
+                <h4 class="fs-22 fw-semibold ff-secondary mb-0" id="totalVentas">0</h4>
+              </div>
+              <div class="avatar-sm flex-shrink-0">
+                <span class="avatar-title bg-success-subtle rounded fs-3">
+                  <i class="ri-shopping-cart-line text-success"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card card-animate">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1 overflow-hidden">
+                <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total Productos</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-4">
+              <div>
+                <h4 class="fs-22 fw-semibold ff-secondary mb-0" id="totalProductos">0</h4>
+              </div>
+              <div class="avatar-sm flex-shrink-0">
+                <span class="avatar-title bg-info-subtle rounded fs-3">
+                  <i class="ri-box-3-line text-info"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card card-animate">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1 overflow-hidden">
+                <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Sub Total</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-4">
+              <div>
+                <h4 class="fs-22 fw-semibold ff-secondary mb-0" id="subTotalGeneral">S/ 0.00</h4>
+              </div>
+              <div class="avatar-sm flex-shrink-0">
+                <span class="avatar-title bg-warning-subtle rounded fs-3">
+                  <i class="ri-money-dollar-circle-line text-warning"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card card-animate">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1 overflow-hidden">
+                <p class="text-uppercase fw-medium text-muted text-truncate mb-0">Total General</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-4">
+              <div>
+                <h4 class="fs-22 fw-semibold ff-secondary mb-0 text-success" id="totalGeneral">S/ 0.00</h4>
+              </div>
+              <div class="avatar-sm flex-shrink-0">
+                <span class="avatar-title bg-primary-subtle rounded fs-3">
+                  <i class="ri-money-dollar-box-line text-primary"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de Reporte -->
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-header align-items-center d-flex">
+            <h4 class="card-title mb-0 flex-grow-1">
+              <i class="ri-bar-chart-grouped-line me-2"></i>Detalle del Reporte
+            </h4>
+            <div class="flex-shrink-0">
+              <button class="btn btn-success btn-sm" id="btnExportarExcel" style="display: none;">
+                <i class="ri-file-excel-line me-1"></i> Exportar Excel
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table id="tablaReporte" class="table table-bordered dt-responsive nowrap table-striped align-middle"
+                style="width:100%">
+                <thead>
+                  <tr>
+                    <th>Número Venta</th>
+                    <th>Tipo Documento</th>
+                    <th>Usuario</th>
+                    <th>Producto</th>
+                    <th>Marca</th>
+                    <th>Categoría</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <script src="~/js/Reporte.js"></script>
+}

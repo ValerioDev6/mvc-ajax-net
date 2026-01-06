@@ -1,0 +1,205 @@
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="page-content">
+    <div class="content-fluid">
+
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0">Mi Perfil</h4>
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Inicio</a></li>
+                            <li class="breadcrumb-item active">Perfil</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Columna 1: Información del Perfil -->
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ri-user-line me-2"></i>Información Personal
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="formPerfil">
+                            <!-- Foto de Perfil -->
+                            <div class="text-center mb-4">
+                                <div class="position-relative d-inline-block">
+                                    <img id="imgFotoPerfil" src="~/assets/images/users/avatar-1.jpg"
+                                        alt="Foto de perfil" class="rounded-circle avatar-xl">
+                                    <div
+                                        class="avatar-xs p-0 rounded-circle profile-photo-edit position-absolute end-0 bottom-0">
+                                        <label for="profile-img-file-input" class="profile-photo-edit avatar-xs">
+                                            <span class="avatar-title rounded-circle bg-light text-body">
+                                                <i class="ri-camera-fill"></i>
+                                            </span>
+                                        </label>
+                                        <input class="profile-img-file-input d-none" type="file"
+                                            id="profile-img-file-input" accept="image/*">
+                                    </div>
+                                </div>
+                                <p class="text-muted mt-2 mb-0">Click en la cámara para cambiar la foto</p>
+                            </div>
+
+                            <!-- Nombre -->
+                            <div class="mb-3">
+                                <label for="txtNombre" class="form-label">
+                                    <i class="ri-user-3-line me-1"></i>Nombre Completo
+                                </label>
+                                <input type="text" class="form-control" id="txtNombre"
+                                    placeholder="Ingrese su nombre completo">
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="mb-3">
+                                <label for="txtCorreo" class="form-label">
+                                    <i class="ri-mail-line me-1"></i>Correo Electrónico
+                                </label>
+                                <input type="email" class="form-control" id="txtCorreo" placeholder="ejemplo@correo.com"
+                                    readonly>
+                                <small class="text-muted">El correo no se puede modificar</small>
+                            </div>
+
+                            <!-- Teléfono -->
+                            <div class="mb-3">
+                                <label for="txtTelefono" class="form-label">
+                                    <i class="ri-phone-line me-1"></i>Teléfono
+                                </label>
+                                <input type="text" class="form-control" id="txtTelefono" placeholder="(000) 000-0000">
+                            </div>
+
+                            <!-- Rol (Solo lectura) -->
+                            <div class="mb-3">
+                                <label for="txtRol" class="form-label">
+                                    <i class="ri-shield-user-line me-1"></i>Rol
+                                </label>
+                                <input type="text" class="form-control" id="txtRol" readonly>
+                            </div>
+
+                            <input type="hidden" id="txtIdUsuario">
+                            <input type="hidden" id="txtIdRol">
+
+                            <!-- Botón Guardar -->
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary" id="btnGuardarPerfil">
+                                    <i class="ri-save-line me-1"></i>Guardar Cambios
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna 2: Cambiar Contraseña -->
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="ri-lock-password-line me-2"></i>Seguridad
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="formCambiarClave">
+                            <!-- Contraseña Actual -->
+                            <div class="mb-3">
+                                <label for="txtClaveActual" class="form-label">
+                                    <i class="ri-lock-line me-1"></i>Contraseña Actual
+                                </label>
+                                <div class="position-relative auth-pass-inputgroup">
+                                    <input type="password" class="form-control pe-5 password-input" id="txtClaveActual"
+                                        placeholder="Ingrese su contraseña actual">
+                                    <button
+                                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                        type="button">
+                                        <i class="ri-eye-fill align-middle"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Nueva Contraseña -->
+                            <div class="mb-3">
+                                <label for="txtClaveNueva" class="form-label">
+                                    <i class="ri-lock-fill me-1"></i>Nueva Contraseña
+                                </label>
+                                <div class="position-relative auth-pass-inputgroup">
+                                    <input type="password" class="form-control pe-5 password-input" id="txtClaveNueva"
+                                        placeholder="Ingrese su nueva contraseña">
+                                    <button
+                                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                        type="button">
+                                        <i class="ri-eye-fill align-middle"></i>
+                                    </button>
+                                </div>
+                                <!-- Requisitos de contraseña -->
+                                <div class="mt-2">
+                                    <small class="text-muted">
+                                        <i class="ri-information-line me-1"></i>
+                                        La contraseña debe tener al menos 6 caracteres
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Confirmar Nueva Contraseña -->
+                            <div class="mb-3">
+                                <label for="txtClaveConfirmar" class="form-label">
+                                    <i class="ri-lock-2-fill me-1"></i>Confirmar Nueva Contraseña
+                                </label>
+                                <div class="position-relative auth-pass-inputgroup">
+                                    <input type="password" class="form-control pe-5 password-input"
+                                        id="txtClaveConfirmar" placeholder="Confirme su nueva contraseña">
+                                    <button
+                                        class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                        type="button">
+                                        <i class="ri-eye-fill align-middle"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Alerta de seguridad -->
+                            <div class="alert alert-warning border-0 mb-3" role="alert">
+                                <i class="ri-alert-line me-2"></i>
+                                <strong>Importante:</strong> Después de cambiar tu contraseña, deberás iniciar sesión
+                                nuevamente.
+                            </div>
+
+                            <!-- Botón Cambiar Contraseña -->
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-warning" id="btnCambiarClave">
+                                    <i class="ri-key-2-line me-1"></i>Cambiar Contraseña
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Card de ayuda -->
+                <div class="card border-0 shadow-none">
+                    <div class="card-body">
+                        <h6 class="mb-3">
+                            <i class="ri-question-line me-2"></i>Consejos de Seguridad
+                        </h6>
+                        <ul class="text-muted mb-0" style="font-size: 0.875rem;">
+                            <li class="mb-2">Usa una contraseña única y segura</li>
+                            <li class="mb-2">Combina letras, números y símbolos</li>
+                            <li class="mb-2">No compartas tu contraseña con nadie</li>
+                            <li>Cambia tu contraseña periódicamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Perfil.js"></script>
+}
